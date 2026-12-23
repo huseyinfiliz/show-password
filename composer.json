@@ -16,11 +16,11 @@
     "homepage": "https://huseyinfiliz.com",
     "require": {
         "php": "^8.2",
-        "flarum/core": "^2.0.0-beta"
+        "flarum/core": "^2.1"
     },
     "require-dev": {
-        "flarum/phpstan": "^2.0.0-beta",
-        "flarum/testing": "^2.0.0-beta"
+        "flarum/phpstan": "^2.1",
+        "flarum/testing": "^2.1"
     },
     "authors": [
         {
