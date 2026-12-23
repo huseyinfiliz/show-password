@@ -7,13 +7,14 @@ A [Flarum](http://flarum.org) extension. Toggle password visibility on login and
 ## Features
 
 - Eye icon toggle on password fields
-- Works on both **LogIn** and **SignUp** modals
-- Adds proper `autocomplete` attributes for better browser support
+- Works on **LogIn**, **SignUp**, and **ChangeEmail** modals
+- Full RTL support using CSS logical properties
+- Accessible keyboard and screen-reader toggle button controls
 
 ## Requirements
 
-- Flarum `^2.0`
-- PHP `^8.2`
+- Flarum `^2.1`
+- PHP `^8.3`
 
 ## Installation
 

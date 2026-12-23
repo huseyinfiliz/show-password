@@ -15,7 +15,7 @@
     },
     "homepage": "https://huseyinfiliz.com",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "flarum/core": "^2.1"
     },
     "require-dev": {
@@ -40,6 +40,7 @@
         }
     },
     "scripts": {
+        "analyse": "@analyse:phpstan",
         "analyse:phpstan": "phpstan analyse",
         "clear-cache:phpstan": "phpstan clear-result-cache",
         "test": [
@@ -51,6 +52,7 @@
         "test:setup": "@php tests/integration/setup.php"
     },
     "scripts-descriptions": {
+        "analyse": "Run static analysis.",
         "analyse:phpstan": "Run static analysis",
         "test": "Runs all tests.",
         "test:unit": "Runs all unit tests.",
@@ -60,6 +62,7 @@
     "extra": {
         "flarum-extension": {
             "title": "Show Password",
+            "category": "feature",
             "icon": {
                 "name": "fas fa-eye",
                 "backgroundColor": "#3498db",
@@ -73,7 +76,9 @@
                 "js": true,
                 "jsCommon": false,
                 "css": true,
-                "locale": false,
+                "locale": true,
+                "typescript": true,
+                "prettier": true,
                 "gitConf": true,
                 "githubActions": true,
                 "editorConfig": true
