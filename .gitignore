@@ -5,7 +5,6 @@ composer.phar
 .phpunit.result.cache
 tests/.phpunit.cache
 /tests/integration/tmp
-js/dist-typings
 js/coverage-ts
 
 .DS_Store
