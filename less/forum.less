@@ -5,6 +5,7 @@
 
   input[name="password"] + .eye-button {
     position: absolute;
+    // @TODO: Left as left/right: this rule also translates, and a translate does not mirror in right-to-left languages as inset-inline-start/end would. https://docs.flarum.org/extend/update-2_x/#theme-and-less
     right: 5%;
     top: 50%;
     transform: translateY(-50%);
