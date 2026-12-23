@@ -1,21 +1,16 @@
 {
-    "compilerOptions": {
-        // Only load the type packages the code imports, not every one in
-        // node_modules, such as the @types/node webpack brings along.
-        "types": [],
-        "jsx": "react",
-        "jsxFactory": "m",
-        "jsxFragmentFactory": "\"[\"",
-        "target": "ES2020",
-        "module": "ESNext",
-        "moduleResolution": "node",
-        "strict": true,
-        "esModuleInterop": true,
-        "outDir": "dist",
-        "baseUrl": ".",
-        "paths": {
-            "flarum/*": ["../vendor/flarum/core/js/dist-typings/*"]
-        }
-    },
-    "include": ["src/**/*"]
+  "extends": "flarum-tsconfig",
+  "include": [
+    "src/**/*",
+    "../vendor/*/*/js/dist-typings/@types/**/*",
+    "@types/**/*"
+  ],
+  "compilerOptions": {
+    "types": [],
+    "declarationDir": "./dist-typings",
+    "baseUrl": ".",
+    "paths": {
+      "flarum/*": ["../vendor/flarum/core/js/dist-typings/*"]
+    }
+  }
 }

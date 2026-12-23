@@ -7,7 +7,8 @@
   "prettier": "@flarum/prettier-config",
   "dependencies": {},
   "devDependencies": {
-    "@flarum/prettier-config": "*",
+    "@flarum/prettier-config": "^1.0.0",
+    "flarum-tsconfig": "^2.0.0",
     "flarum-webpack-config": "^3.1.0",
     "prettier": "^3.9.10",
     "typescript": "^5.9.3",
@@ -18,12 +19,12 @@
   "scripts": {
     "dev": "webpack --mode development --watch",
     "build": "webpack --mode production",
-    "analyze": "npx -p @flarum/cli flarum-cli audit infra",
-    "format": "prettier --write src/**/*.{ts,tsx,js,jsx}",
-    "format-check": "prettier --check src/**/*.{ts,tsx,js,jsx}",
-    "clean-typings": "npx rimraf dist-typings && mkdir dist-typings",
+    "analyze": "webpack --mode production --json > stats.json",
+    "format": "prettier --write src",
+    "format-check": "prettier --check src",
+    "clean-typings": "rm -rf dist-typings && mkdir -p dist-typings",
     "build-typings": "yarn run clean-typings && ([ -e src/@types ] && cp -r src/@types dist-typings/@types || true) && tsc && yarn run post-build-typings",
-    "post-build-typings": "find dist-typings -type f -name '*.d.ts' -print0 | xargs -0 sed -i.bak 's,../src/@types,@types,g' && find dist-typings -type f -name '*.d.ts.bak' -delete",
+    "post-build-typings": "find dist-typings -type f -name '*.d.ts' -print0 | xargs -0 -r sed -i.bak 's,../src/@types,@types,g' && find dist-typings -type f -name '*.d.ts.bak' -delete",
     "check-typings": "tsc --noEmit --emitDeclarationOnly false",
     "check-typings-coverage": "typescript-coverage-report"
   }

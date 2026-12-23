@@ -1,19 +1,53 @@
-.Form-group {
-  &:has(input[name="password"]) {
-    position: relative;
+.ShowPassword-wrapper {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+
+  > input.FormControl {
+    padding-inline-end: 44px;
+
+    &::-ms-reveal,
+    &::-ms-clear {
+      display: none;
+    }
   }
 
-  input[name="password"] + .eye-button {
-    position: absolute;
-    // @TODO: Left as left/right: this rule also translates, and a translate does not mirror in right-to-left languages as inset-inline-start/end would. https://docs.flarum.org/extend/update-2_x/#theme-and-less
-    right: 5%;
-    top: 50%;
-    transform: translateY(-50%);
-    cursor: pointer;
+  // Match and exceed core's .Form--centered .FormControl[type=...] specificity (0,3,0)
+  // so centered placeholder/text remains balanced while clearing the toggle button.
+  .Form--centered & > input.FormControl[type='password'],
+  .Form--centered & > input.FormControl[type='text'] {
+    padding-inline: 44px;
+  }
+}
 
-    i {
-      font-size: 16px;
-      width: 20px;
-    }
+.ShowPassword-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-color);
+  cursor: pointer;
+  transition: color 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+    border-radius: var(--border-radius);
+  }
+
+  .icon {
+    font-size: 16px;
+    line-height: 1;
   }
 }
