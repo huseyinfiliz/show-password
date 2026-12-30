@@ -2,7 +2,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/huseyinfiliz/show-password.svg)](https://packagist.org/packages/huseyinfiliz/show-password) [![Total Downloads](https://img.shields.io/packagist/dt/huseyinfiliz/show-password.svg)](https://packagist.org/packages/huseyinfiliz/show-password)
 
-A [Flarum](http://flarum.org) extension. Toggle password visibility on login and signup modals.
+A [Flarum](https://flarum.org) extension. Toggle password visibility on login, signup, and change-email modals.
 
 ## Features
 
