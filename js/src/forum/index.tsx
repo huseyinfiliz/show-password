@@ -33,7 +33,7 @@ function wrapPasswordInput(node: unknown, isVisible: boolean, onToggle: () => vo
     return node as Mithril.Children;
   }
 
-  if (node.tag === 'input' && node.attrs?.name === 'password') {
+  if (node.tag === 'input' && node.attrs?.name === 'password' && (node.attrs?.type === 'password' || node.attrs?.type === 'text')) {
     const label = extractText(
       app.translator.trans(isVisible ? 'huseyinfiliz-show-password.forum.hide_password' : 'huseyinfiliz-show-password.forum.show_password')
     );
@@ -55,6 +55,7 @@ function wrapPasswordInput(node: unknown, isVisible: boolean, onToggle: () => vo
           aria-label={label}
           aria-pressed={isVisible ? 'true' : 'false'}
           title={label}
+          disabled={Boolean(node.attrs?.disabled)}
           onclick={onToggle}
         >
           <Icon name={isVisible ? 'fas fa-eye-slash' : 'fas fa-eye'} />
